@@ -3,32 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Watch Dogs // Series Overview Website</title>
+  <title>Watch Dogs // Series Overview</title>
   <style>
     :root {
       --bg-light: #ffffff;
-      --bg-light-panel: #f5f6f8;
+      --bg-light-subtle: #f4f5f7;
       --bg-dark-primary: #090a0d;
       --bg-dark-secondary: #111318;
-      --bg-dark-elevated: #181b22;
+      --bg-dark-elevated: #171a21;
 
-      --text-on-light: #0d0f13;
-      --text-muted-light: #4b5260;
-      --text-on-dark: #f4f6fa;
-      --text-muted-dark: #a2acb9;
+      --text-on-light: #0d0f12;
+      --text-muted-light: #4a515d;
+      --text-on-dark: #f5f7fa;
+      --text-muted-dark: #a6b0bf;
 
       --accent-lime: #c9ff36;
       --accent-lime-hover: #d8ff66;
+      --accent-lime-dim: rgba(201, 255, 54, 0.14);
 
-      --border-light: rgba(13, 15, 19, 0.12);
-      --border-dark: rgba(244, 246, 250, 0.14);
+      --border-light: rgba(13, 15, 18, 0.12);
+      --border-dark: rgba(245, 247, 250, 0.14);
 
-      --font-display: "Arial Narrow", Impact, "Haettenschweiler", sans-serif;
-      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --font-display: "Arial Narrow", "Impact", "Haettenschweiler", sans-serif;
+      --font-mono: "SFMono-Regular", "Consolas", "Liberation Mono", "Menlo", monospace;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-      --header-height: 80px;
-      --section-pad-y: clamp(68px, 8vw, 112px);
+      --header-height: 82px;
+      --section-pad-y: clamp(64px, 8vw, 112px);
       --container-max: 1280px;
       --radius-sm: 4px;
       --radius-md: 8px;
@@ -54,7 +55,7 @@
       font-family: var(--font-sans);
       background-color: var(--bg-dark-primary);
       color: var(--text-on-dark);
-      line-height: 1.62;
+      line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -83,7 +84,7 @@
       width: 100%;
       max-width: var(--container-max);
       margin: 0 auto;
-      padding-inline: clamp(24px, 4vw, 56px);
+      padding-inline: clamp(20px, 4vw, 48px);
     }
 
     .kicker {
@@ -103,31 +104,24 @@
       color: var(--accent-lime);
     }
 
-    .band-light .kicker::before {
-      color: #0d0f13;
-      background-color: var(--accent-lime);
-      padding: 1px 5px;
-      border-radius: 2px;
-    }
-
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(2.15rem, 4.4vw, 3.4rem);
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
       font-weight: 700;
       line-height: 1.02;
       letter-spacing: -0.01em;
       text-transform: uppercase;
-      margin: 0 0 16px 0;
+      margin: 0 0 18px 0;
     }
 
     .section-lead {
-      font-size: clamp(1rem, 1.3vw, 1.14rem);
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
       max-width: 68ch;
       margin: 0;
     }
 
     .section-header {
-      margin-bottom: clamp(34px, 4.5vw, 54px);
+      margin-bottom: clamp(32px, 4.5vw, 52px);
     }
 
     .band-light {
@@ -157,44 +151,7 @@
       color: var(--text-muted-dark);
     }
 
-    .media-figure {
-      margin: 0;
-      width: 100%;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      background-color: var(--bg-dark-secondary);
-      border: 1px solid var(--border-dark);
-    }
-
-    .band-light .media-figure {
-      background-color: #ffffff;
-      border: 1px solid var(--border-light);
-    }
-
-    .media-figure img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-    }
-
-    .media-caption {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 10px 14px;
-      border-top: 1px solid var(--border-dark);
-      color: var(--text-muted-dark);
-      background-color: var(--bg-dark-secondary);
-    }
-
-    .band-light .media-caption {
-      border-top: 1px solid var(--border-light);
-      color: var(--text-muted-light);
-      background-color: var(--bg-light-panel);
-    }
-
+    /* Full-Width Sticky Header */
     .site-header {
       position: fixed;
       top: 0;
@@ -207,7 +164,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 clamp(24px, 4vw, 56px);
-      background-color: #090a0d;
+      background-color: rgba(9, 10, 13, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-dark);
     }
 
@@ -216,24 +174,28 @@
       align-items: center;
       flex-shrink: 0;
       background: transparent;
-      border: none;
+      border: 0;
       padding: 0;
     }
 
     .brand-logo img {
       height: 54px;
       width: auto;
-      display: block;
+      max-width: 240px;
+      object-fit: contain;
+      background: transparent;
+      border: 0;
     }
 
     .primary-nav {
       display: flex;
       align-items: center;
-      gap: 4px;
-      padding: 5px;
-      background-color: #111318;
-      border: 1px solid var(--border-dark);
+      gap: 6px;
+      padding: 5px 8px;
+      background-color: rgba(23, 26, 33, 0.85);
+      border: 1px solid rgba(245, 247, 250, 0.12);
       border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
 
     .primary-nav a {
@@ -245,28 +207,16 @@
       color: var(--text-muted-dark);
       padding: 8px 16px;
       border-radius: 999px;
-      transition: color var(--transition-fast), background-color var(--transition-fast);
+      position: relative;
+      transition: color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
       white-space: nowrap;
       -webkit-tap-highlight-color: transparent;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .primary-nav a:hover {
-        color: var(--text-on-dark);
-        background-color: rgba(255, 255, 255, 0.06);
-      }
-
-      .primary-nav a.is-active:hover {
-        color: #090a0d;
-        background-color: var(--accent-lime);
-      }
-    }
-
-    .primary-nav a.is-active,
-    .primary-nav a[aria-current="page"] {
+    .primary-nav a.is-active {
       color: #090a0d;
       background-color: var(--accent-lime);
-      font-weight: 700;
+      box-shadow: 0 0 16px rgba(201, 255, 54, 0.28);
     }
 
     .nav-toggle {
@@ -277,10 +227,11 @@
       gap: 5px;
       width: 44px;
       height: 44px;
-      background-color: #111318;
+      background: rgba(23, 26, 33, 0.85);
       border: 1px solid var(--border-dark);
       border-radius: var(--radius-sm);
       color: var(--text-on-dark);
+      -webkit-tap-highlight-color: transparent;
     }
 
     .nav-toggle span {
@@ -288,8 +239,10 @@
       width: 20px;
       height: 2px;
       background-color: currentColor;
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
     }
 
+    /* Hero Section (#home) */
     .hero {
       position: relative;
       width: 100%;
@@ -298,17 +251,25 @@
       display: flex;
       align-items: flex-end;
       overflow: hidden;
-      background-color: #090a0d;
+      background-color: #050608;
     }
 
-    .hero-video {
+    .hero-media-layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
       z-index: 1;
       pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
     }
 
     .hero-scrim {
@@ -318,8 +279,8 @@
       background: linear-gradient(
         to top,
         rgba(9, 10, 13, 0.88) 0%,
-        rgba(9, 10, 13, 0.36) 52%,
-        rgba(9, 10, 13, 0.18) 100%
+        rgba(9, 10, 13, 0.4) 50%,
+        rgba(9, 10, 13, 0.22) 100%
       );
       pointer-events: none;
     }
@@ -328,25 +289,24 @@
       position: relative;
       z-index: 3;
       width: 100%;
-      padding: 0 clamp(24px, 4vw, 56px) clamp(48px, 7vh, 84px);
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding: clamp(32px, 6vw, 72px) clamp(24px, 4vw, 56px);
       pointer-events: none;
     }
 
-    .hero-text-block {
-      display: inline-block;
+    .hero-text-group {
       pointer-events: auto;
       opacity: 0.22;
-      transition: opacity 0.35s ease;
-    }
-
-    .hero-text-block:hover {
-      opacity: 1;
+      transition: opacity 280ms ease;
     }
 
     .hero-kicker {
       font-family: var(--font-mono);
       font-size: 0.84rem;
-      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-lime);
@@ -356,53 +316,54 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(3.1rem, 8vw, 6.4rem);
+      font-size: clamp(3rem, 8vw, 6.2rem);
       font-weight: 700;
-      line-height: 0.95;
+      line-height: 0.96;
       text-transform: uppercase;
       color: #ffffff;
       margin: 0;
+      max-width: 14ch;
     }
 
+    /* Series Overview (#about) */
     .about-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(28px, 4.5vw, 56px);
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(28px, 4vw, 52px);
       align-items: start;
     }
 
     .about-copy p {
       margin-top: 0;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       font-size: 1.02rem;
       color: var(--text-on-light);
     }
 
-    .about-eras {
+    .about-highlights {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin-top: 26px;
+      margin-top: 24px;
     }
 
-    .era-card {
-      background-color: var(--bg-light-panel);
+    .stat-pill {
+      background-color: var(--bg-light-subtle);
       border: 1px solid var(--border-light);
-      border-top: 3px solid #090a0d;
+      border-left: 3px solid var(--text-on-light);
       border-radius: var(--radius-sm);
       padding: 14px;
     }
 
-    .era-card strong {
+    .stat-pill strong {
       display: block;
       font-family: var(--font-display);
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       text-transform: uppercase;
       line-height: 1.1;
-      color: var(--text-on-light);
     }
 
-    .era-card span {
+    .stat-pill span {
       font-family: var(--font-mono);
       font-size: 0.74rem;
       color: var(--text-muted-light);
@@ -414,20 +375,61 @@
       gap: 20px;
     }
 
-    .img-ctos {
+    .media-figure {
+      margin: 0;
+      background-color: var(--bg-light-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(13, 15, 18, 0.08);
+    }
+
+    .media-figure-frame {
+      width: 100%;
+      overflow: hidden;
+      background-color: #0d0f12;
+    }
+
+    .media-figure-frame.ratio-ctos {
       aspect-ratio: 1920 / 1170;
     }
 
-    .img-sf {
+    .media-figure-frame.ratio-sf {
       aspect-ratio: 600 / 375;
     }
 
+    .media-figure-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption {
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      color: var(--text-muted-light);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .media-caption strong {
+      color: var(--text-on-light);
+      text-transform: uppercase;
+    }
+
+    /* Games Carousel (#games) */
     .carousel-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .carousel-hint {
@@ -451,22 +453,15 @@
       color: var(--text-on-dark);
       font-family: var(--font-mono);
       font-size: 1.15rem;
-      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
-    }
-
-    .carousel-btn:hover {
-      background-color: var(--accent-lime);
-      border-color: var(--accent-lime);
-      color: #090a0d;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
     }
 
     .games-track {
       display: flex;
-      gap: 28px;
+      gap: 24px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
@@ -492,42 +487,36 @@
     .game-card {
       flex: 0 0 460px;
       width: 460px;
+      max-width: 100%;
       scroll-snap-align: start;
       display: flex;
       flex-direction: column;
       background-color: var(--bg-dark-secondary);
-      border: 2px solid var(--border-dark);
+      border: 1px solid var(--border-dark);
       border-radius: var(--radius-md);
       overflow: hidden;
-      transition: border-color var(--transition-fast), background-color var(--transition-fast);
-    }
-
-    .game-card:hover {
-      border-color: var(--accent-lime);
-      background-color: var(--bg-dark-elevated);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-med);
     }
 
     .game-card-media {
-      width: 100%;
+      position: relative;
+      width: 460px;
+      max-width: 100%;
       height: 215px;
-      background-color: #111318;
+      background-color: #151820;
       overflow: hidden;
-      flex-shrink: 0;
     }
 
     .game-card-media img {
-      width: 100%;
+      width: 460px;
+      max-width: 100%;
       height: 215px;
       object-fit: cover;
-      transition: transform var(--transition-med);
-    }
-
-    .game-card:hover .game-card-media img {
-      transform: scale(1.025);
+      display: block;
     }
 
     .game-card-body {
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -535,8 +524,7 @@
 
     .game-meta {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.75rem;
       color: var(--accent-lime);
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -545,33 +533,32 @@
 
     .game-title {
       font-family: var(--font-display);
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       text-transform: uppercase;
-      color: var(--text-on-dark);
       margin: 0 0 10px 0;
       line-height: 1.05;
     }
 
     .game-desc {
       margin: 0 0 18px 0;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-muted-dark);
       flex: 1;
     }
 
-    .game-dlc-cta {
+    .game-dlc-trigger {
       font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #090a0d;
-      background-color: var(--accent-lime);
-      padding: 6px 10px;
-      border-radius: var(--radius-sm);
-      align-self: flex-start;
+      color: var(--accent-lime);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
+    /* Modals (#dlc-modal & #mechanic-modal) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -590,7 +577,7 @@
 
     .modal-dialog {
       width: 100%;
-      max-width: 700px;
+      max-width: 720px;
       max-height: 88vh;
       overflow-y: auto;
       background-color: var(--bg-dark-secondary);
@@ -598,6 +585,8 @@
       border: 1px solid var(--accent-lime);
       border-radius: var(--radius-md);
       padding: clamp(22px, 4vw, 34px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      position: relative;
     }
 
     .modal-header {
@@ -620,7 +609,7 @@
 
     .modal-title {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
       text-transform: uppercase;
       margin: 4px 0 0 0;
       line-height: 1.05;
@@ -639,11 +628,6 @@
       flex-shrink: 0;
     }
 
-    .modal-close-btn:hover {
-      border-color: var(--accent-lime);
-      color: var(--accent-lime);
-    }
-
     .dlc-list {
       display: flex;
       flex-direction: column;
@@ -656,9 +640,40 @@
       border-left: 3px solid var(--accent-lime);
       border-radius: var(--radius-sm);
       padding: 18px;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .dlc-item.is-wide {
+      grid-template-columns: 1fr;
+    }
+
+    .dlc-artwork {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: #0b0d11;
+      border: 1px solid var(--border-dark);
+    }
+
+    .dlc-item.is-wide .dlc-artwork {
+      aspect-ratio: 16 / 9;
+    }
+
+    .dlc-artwork img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dlc-info {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
 
     .dlc-item-top {
@@ -684,217 +699,34 @@
       text-transform: uppercase;
     }
 
-    .dlc-item p {
+    .dlc-info p {
       margin: 0;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--text-muted-dark);
     }
 
-    .dlc-item--square {
-      display: grid;
-      grid-template-columns: 168px 1fr;
-      gap: 18px;
-      align-items: center;
-    }
-
-    .dlc-item-content {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .dlc-art {
-      width: 100%;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      border: 1px solid var(--border-dark);
-      background-color: #090a0d;
-    }
-
-    .dlc-art--square {
-      aspect-ratio: 1 / 1;
-    }
-
-    .dlc-art--wide {
-      aspect-ratio: 16 / 9;
-    }
-
-    .dlc-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    /* Core Mechanics (#mechanics) — 2x2 Grid with Auto-Advancing 3-Slide Viewers */
     .mechanics-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 26px;
+      gap: 24px;
     }
 
     .mechanic-card {
-      background-color: var(--bg-light-panel);
+      background-color: var(--bg-light-subtle);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
       padding: 24px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 18px;
     }
 
-    .mech-gallery {
-      position: relative;
-      width: 100%;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      background-color: #090a0d;
-      border: 1px solid var(--border-light);
-      user-select: none;
-    }
-
-    .mech-gallery:focus-visible {
-      outline: 2px solid #090a0d;
-      outline-offset: 2px;
-    }
-
-    .mech-gallery-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background-color: #111318;
-      overflow: hidden;
-    }
-
-    .mech-gallery-stage img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity 0.45s ease;
-      pointer-events: none;
-    }
-
-    .mech-gallery-stage img.is-current {
-      opacity: 1;
-    }
-
-    .mech-gallery-progress {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 3px;
-      background-color: rgba(255, 255, 255, 0.14);
-      z-index: 3;
-      overflow: hidden;
-    }
-
-    .mech-gallery-progress-fill {
-      width: 100%;
-      height: 100%;
-      background-color: var(--accent-lime);
-      transform-origin: left center;
-      transform: scaleX(0);
-    }
-
-    .mech-gallery.is-playing .mech-gallery-progress-fill {
-      animation: mechSlideTimer 4s linear forwards;
-    }
-
-    .mech-gallery.is-paused .mech-gallery-progress-fill {
-      animation-play-state: paused;
-    }
-
-    @keyframes mechSlideTimer {
-      from {
-        transform: scaleX(0);
-      }
-      to {
-        transform: scaleX(1);
-      }
-    }
-
-    .mech-gallery-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(244, 246, 250, 0.24);
-      background-color: rgba(9, 10, 13, 0.82);
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
-      z-index: 4;
-    }
-
-    .mech-gallery-arrow:hover {
-      background-color: var(--accent-lime);
-      border-color: var(--accent-lime);
-      color: #090a0d;
-    }
-
-    .mech-gallery-prev {
-      left: 10px;
-    }
-
-    .mech-gallery-next {
-      right: 10px;
-    }
-
-    .mech-gallery-bar {
+    .mechanic-copy {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 12px;
-      background-color: #090a0d;
-      border-top: 1px solid var(--border-dark);
-    }
-
-    .mech-gallery-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted-dark);
-    }
-
-    .mech-gallery-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mech-dot {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 3px;
-      border: 1px solid rgba(244, 246, 250, 0.18);
-      background-color: #111318;
-      color: var(--text-muted-dark);
-      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
-    }
-
-    .mech-dot:hover {
-      color: #ffffff;
-      border-color: rgba(244, 246, 250, 0.42);
-    }
-
-    .mech-dot.is-active {
-      background-color: var(--accent-lime);
-      border-color: var(--accent-lime);
-      color: #090a0d;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .mechanic-card-header {
@@ -902,38 +734,36 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 10px;
+    }
+
+    .mechanic-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-on-light);
+      background-color: var(--accent-lime);
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
     }
 
     .mechanic-title {
       font-family: var(--font-display);
-      font-size: 1.68rem;
+      font-size: 1.65rem;
       text-transform: uppercase;
       margin: 0;
       line-height: 1.05;
     }
 
-    .mechanic-num {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #090a0d;
-      background-color: var(--accent-lime);
-      padding: 3px 9px;
-      border-radius: var(--radius-sm);
-      flex-shrink: 0;
-    }
-
     .mechanic-card p {
-      margin: 0 0 12px 0;
-      font-size: 0.96rem;
+      margin: 0;
+      font-size: 0.95rem;
       color: var(--text-muted-light);
     }
 
     .mechanic-bullets {
       margin: 0;
       padding-left: 18px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-on-light);
     }
 
@@ -941,6 +771,206 @@
       margin-bottom: 6px;
     }
 
+    .mechanic-gallery {
+      background-color: var(--bg-dark-primary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .mechanic-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #090a0d;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .mechanic-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transform: scale(1.015);
+      transition: opacity 420ms ease, transform 520ms ease;
+      pointer-events: none;
+    }
+
+    .mechanic-stage img.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .mechanic-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background-color: rgba(255, 255, 255, 0.14);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .mechanic-progress-bar {
+      width: 100%;
+      height: 100%;
+      background-color: var(--accent-lime);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .mechanic-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--radius-sm);
+      background-color: rgba(9, 10, 13, 0.78);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .mechanic-nav-arrow.prev {
+      left: 10px;
+    }
+
+    .mechanic-nav-arrow.next {
+      right: 10px;
+    }
+
+    .mechanic-gallery-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background-color: var(--bg-dark-secondary);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .mechanic-counter {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted-dark);
+      text-transform: uppercase;
+    }
+
+    .mechanic-thumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mechanic-thumb-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      background-color: var(--bg-dark-elevated);
+      color: var(--text-muted-dark);
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .mechanic-thumb-btn.is-active {
+      background-color: var(--accent-lime);
+      border-color: var(--accent-lime);
+      color: #090a0d;
+    }
+
+    /* Mechanic Fixed-Border Inspection Modal (#mechanic-modal) */
+    .inspect-dialog {
+      max-width: 860px;
+    }
+
+    .inspect-frame-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #050608;
+      border: 2px solid var(--accent-lime);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(9, 10, 13, 0.9), 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .inspect-frame-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .inspect-step-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(201, 255, 54, 0.5);
+      background-color: rgba(9, 10, 13, 0.85);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .inspect-step-btn.prev {
+      left: 12px;
+    }
+
+    .inspect-step-btn.next {
+      right: 12px;
+    }
+
+    .inspect-caption-box {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background-color: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      border-left: 3px solid var(--accent-lime);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .inspect-caption-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-lime);
+    }
+
+    .inspect-caption-text {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-on-dark);
+      line-height: 1.55;
+    }
+
+    /* Field & Tactical Guides (#guides) */
     .guides-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -954,32 +984,20 @@
       padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color var(--transition-fast);
     }
 
-    .guide-video-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      background-color: #000000;
-      border: 1px solid var(--border-dark);
-    }
-
-    .guide-video-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
+    .guide-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .guide-kicker {
       font-family: var(--font-mono);
       font-size: 0.74rem;
-      font-weight: 700;
       color: var(--accent-lime);
       text-transform: uppercase;
       letter-spacing: 0.1em;
@@ -987,30 +1005,31 @@
 
     .guide-title {
       font-family: var(--font-display);
-      font-size: 1.52rem;
+      font-size: 1.5rem;
       text-transform: uppercase;
-      margin: 4px 0 10px 0;
-      line-height: 1.06;
+      margin: 4px 0 0 0;
+      line-height: 1.05;
     }
 
     .guide-summary {
-      margin: 0 0 14px 0;
-      font-size: 0.93rem;
+      margin: 0;
+      font-size: 0.92rem;
       color: var(--text-muted-dark);
     }
 
     .guide-steps {
       margin: 0;
-      padding: 14px 0 0 0;
+      padding: 0;
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 8px;
       border-top: 1px solid var(--border-dark);
+      padding-top: 12px;
     }
 
     .guide-steps li {
-      font-size: 0.89rem;
+      font-size: 0.87rem;
       color: var(--text-on-dark);
       padding-left: 18px;
       position: relative;
@@ -1024,23 +1043,41 @@
       font-family: var(--font-mono);
     }
 
+    .video-embed-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: #050608;
+      border: 1px solid var(--border-dark);
+    }
+
+    .video-embed-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Ubisoft Studios (#company) */
     .studio-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 20px;
     }
 
     .studio-card {
-      background-color: var(--bg-light-panel);
+      background-color: var(--bg-light-subtle);
       border: 1px solid var(--border-light);
-      border-left: 4px solid #090a0d;
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: 22px;
     }
 
     .studio-role {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -1050,37 +1087,83 @@
 
     .studio-name {
       font-family: var(--font-display);
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       text-transform: uppercase;
       margin: 0 0 10px 0;
-      line-height: 1.05;
     }
 
     .studio-card p {
       margin: 0;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-muted-light);
     }
 
+    /* Minimal Footer */
     .site-footer {
-      background-color: #090a0d;
+      background-color: var(--bg-dark-primary);
+      color: var(--text-muted-dark);
       border-top: 1px solid var(--border-dark);
-      padding: 28px clamp(24px, 4vw, 56px);
+      padding: 28px clamp(20px, 4vw, 48px);
+      text-align: center;
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      color: var(--text-muted-dark);
+      letter-spacing: 0.08em;
     }
 
-    .site-footer-inner {
-      max-width: var(--container-max);
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+    /* Pointer Hover Enhancements (Desktop/Trackpad only to avoid Android sticky hover) */
+    @media (hover: hover) and (pointer: fine) {
+      .primary-nav a:hover {
+        color: var(--text-on-dark);
+        background-color: rgba(255, 255, 255, 0.06);
+      }
+
+      .primary-nav a.is-active:hover {
+        color: #090a0d;
+        background-color: var(--accent-lime);
+      }
+
+      .hero-text-group:hover {
+        opacity: 1;
+      }
+
+      .carousel-btn:hover {
+        border-color: var(--accent-lime);
+        background-color: var(--accent-lime);
+        color: #090a0d;
+      }
+
+      .game-card:hover {
+        border-color: var(--accent-lime);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      }
+
+      .modal-close-btn:hover {
+        border-color: var(--accent-lime);
+        color: var(--accent-lime);
+      }
+
+      .mechanic-nav-arrow:hover,
+      .inspect-step-btn:hover {
+        background-color: var(--accent-lime);
+        border-color: var(--accent-lime);
+        color: #090a0d;
+      }
+
+      .mechanic-thumb-btn:hover {
+        border-color: var(--accent-lime);
+        color: var(--text-on-dark);
+      }
+
+      .mechanic-thumb-btn.is-active:hover {
+        color: #090a0d;
+      }
+
+      .guide-card:hover {
+        border-color: rgba(201, 255, 54, 0.55);
+      }
     }
 
+    /* Responsive Breakpoints (820px and 480px) */
     @media (max-width: 820px) {
       .nav-toggle {
         display: inline-flex;
@@ -1091,17 +1174,17 @@
         top: var(--header-height);
         left: 0;
         right: 0;
-        background-color: #090a0d;
+        background-color: var(--bg-dark-primary);
         border: 0;
         border-radius: 0;
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
         border-bottom: 1px solid var(--border-dark);
         flex-direction: column;
         align-items: stretch;
         gap: 6px;
-        padding: 12px clamp(20px, 4vw, 48px) 18px;
+        padding: 14px clamp(20px, 4vw, 48px) 20px;
         max-height: calc(100vh - var(--header-height));
         overflow-y: auto;
-        z-index: 950;
         display: none;
       }
 
@@ -1110,18 +1193,31 @@
       }
 
       .primary-nav a {
-        display: block;
         width: 100%;
         border-radius: var(--radius-sm);
-        padding: 12px 16px;
+        padding: 13px 16px;
         border: 1px solid rgba(255, 255, 255, 0.08);
+        background-color: rgba(23, 26, 33, 0.72);
       }
 
-      .primary-nav a.is-active,
-      .primary-nav a[aria-current="page"] {
+      .primary-nav a.is-active {
+        color: #090a0d;
         background-color: var(--accent-lime);
         border-color: var(--accent-lime);
-        color: #090a0d;
+      }
+
+      /* Fit mobile/tablet hero container to 16:9 video ratio so trailer.mp4 is not zoomed in */
+      .hero {
+        min-height: clamp(280px, 58vw, 440px);
+      }
+
+      .hero-overlay {
+        min-height: clamp(280px, 58vw, 440px);
+        padding: 22px clamp(20px, 4vw, 40px);
+      }
+
+      .hero-title {
+        font-size: clamp(2.1rem, 6.2vw, 3.4rem);
       }
 
       .about-grid,
@@ -1131,17 +1227,20 @@
         grid-template-columns: 1fr;
       }
 
-      .game-card {
-        flex: 0 0 min(460px, 86vw);
-        width: min(460px, 86vw);
+      .about-highlights {
+        grid-template-columns: repeat(3, 1fr);
       }
 
-      .dlc-item--square {
-        grid-template-columns: 1fr;
+      .game-card,
+      .game-card-media,
+      .game-card-media img {
+        width: 100%;
+        flex: 0 0 82%;
+        max-width: 460px;
       }
 
-      .dlc-item--square .dlc-art--square {
-        max-width: 240px;
+      .dlc-item {
+        grid-template-columns: 140px 1fr;
       }
     }
 
@@ -1151,32 +1250,74 @@
       }
 
       .site-header {
-        padding: 0 16px;
+        padding: 0 18px;
       }
 
       .brand-logo img {
         height: 44px;
+        max-width: 185px;
       }
 
-      .primary-nav {
-        padding: 10px 16px 16px;
-        gap: 6px;
+      /* Compact 16:9 mobile hero height so phones display the full landscape trailer frame */
+      .hero {
+        min-height: clamp(240px, 56.25vw, 340px);
       }
 
-      .primary-nav a {
-        font-size: 0.76rem;
-        padding: 11px 14px;
+      .hero-overlay {
+        min-height: clamp(240px, 56.25vw, 340px);
+        padding: 16px 18px;
       }
 
-      .about-eras {
+      .hero-kicker {
+        font-size: 0.72rem;
+        margin-bottom: 4px;
+      }
+
+      .hero-title {
+        font-size: 1.85rem;
+        line-height: 1;
+      }
+
+      .about-highlights {
         grid-template-columns: 1fr;
+      }
+
+      .carousel-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .game-card,
+      .game-card-media,
+      .game-card-media img {
+        width: 100%;
+        flex: 0 0 92%;
+      }
+
+      .game-card-media,
+      .game-card-media img {
+        height: 215px;
+      }
+
+      .dlc-item {
+        grid-template-columns: 1fr;
+      }
+
+      .dlc-artwork {
+        max-width: 240px;
+      }
+
+      .dlc-item.is-wide .dlc-artwork {
+        max-width: 100%;
       }
     }
   </style>
 </head>
 <body>
   <header class="site-header" id="top">
-    <a href="#home" class="brand-logo"><img src="logo.png" alt="Watch Dogs"></a>
+    <a href="#home" class="brand-logo" aria-label="Watch Dogs Series Home">
+      <img src="logo.png" alt="Watch Dogs" />
+    </a>
 
     <button
       type="button"
@@ -1201,15 +1342,24 @@
   </header>
 
   <main>
-    <section class="hero" id="home" aria-label="Watch Dogs Series Hero">
-      <video class="hero-video" autoplay loop muted playsinline>
-        <source src="trailer.mp4" type="video/mp4" />
-      </video>
+    <section class="hero" id="home" aria-label="Watch Dogs Hero Showcase">
+      <div class="hero-media-layer">
+        <video
+          id="heroVideo"
+          class="hero-video"
+          src="trailer.mp4"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+        ></video>
+      </div>
 
       <div class="hero-scrim" aria-hidden="true"></div>
 
       <div class="hero-overlay">
-        <div class="hero-text-block">
+        <div class="hero-text-group">
           <span class="hero-kicker">CTOS // NETWORK ACCESS</span>
           <h1 class="hero-title">Watch Dogs series.</h1>
         </div>
@@ -1222,71 +1372,74 @@
           <span class="kicker">Series Overview</span>
           <h2 class="section-title">Hyper-Connected Cities &amp; Digital Warfare</h2>
           <p class="section-lead">
-            Across three mainline entries released between 2014 and 2020, Watch Dogs charts the
-            rise of centralized urban operating systems and the underground hackers who turn city
-            infrastructure into a tactical weapon.
+            Spanning 2014 to 2020 across Chicago, the San Francisco Bay Area, and near-future
+            London, the Watch Dogs franchise turns urban infrastructure into a dynamic tactical
+            playground.
           </p>
         </div>
 
         <div class="about-grid">
           <div class="about-copy">
             <p>
-              <strong>Watch Dogs (2014)</strong> introduced Blume Corporation's <em>ctOS 1.0</em> in
-              Chicago—an automated grid linking traffic signals, drawbridges, security cameras,
-              substation transformers, and citizen data profiles. Playing as vigilante Aiden
-              Pearce, players manipulate street-level infrastructure in real time to disrupt
-              pursuits and infiltrate fortified criminal and corporate compounds.
+              Introduced in 2014 with <strong>Watch Dogs</strong>, the series imagines major cities
+              governed by centralized operating systems—most notably <em>ctOS</em>—that connect
+              traffic lights, security cameras, power grids, subways, and personal mobile devices.
+              Instead of relying solely on firearms, players hijack the city around them to control
+              pursuits, create cover, and infiltrate restricted compounds.
             </p>
             <p>
-              <strong>Watch Dogs 2 (2016)</strong> shifted to the San Francisco Bay Area under
-              <em>ctOS 2.0</em>, uniting predictive algorithms with Silicon Valley data monopolies.
-              As Marcus Holloway, players join DedSec with expanded parkour mobility, aerial
-              quadcopters, ground RC jumpers, and systemic gang-or-police social engineering.
-            </p>
-            <p>
-              <strong>Watch Dogs: Legion (2020)</strong> moved the conflict to a post-Brexit,
-              authoritarian London monitored by <em>ctOS 3.0</em> and private military contractor
-              Albion. Built around the "Play as Anyone" architecture, every citizen in the city has
-              persistent schedules, relationships, and specialized abilities that can be recruited
-              into the DedSec resistance.
+              <strong>Watch Dogs 2</strong> (2016) expanded open-world freedom with DedSec in San
+              Francisco, introducing agile parkour, remote-controlled drones, RC jumpers, and
+              seamless co-op or invasion encounters. <strong>Watch Dogs: Legion</strong> (2020)
+              pushed the premise further in a surveillance-heavy London where any recruitable citizen
+              can join DedSec with unique perks, vehicles, and infiltration tools.
             </p>
 
-            <div class="about-eras" aria-label="Franchise Era Progression">
-              <div class="era-card">
-                <strong>2014 // Chicago</strong>
-                <span>ctOS 1.0 Grid Control</span>
+            <div class="about-highlights" aria-label="Franchise Timeline Summary">
+              <div class="stat-pill">
+                <strong>2014</strong>
+                <span>Chicago // ctOS 1.0</span>
               </div>
-              <div class="era-card">
-                <strong>2016 // Bay Area</strong>
-                <span>ctOS 2.0 &amp; DedSec Tech</span>
+              <div class="stat-pill">
+                <strong>2016</strong>
+                <span>Bay Area // ctOS 2.0</span>
               </div>
-              <div class="era-card">
-                <strong>2020 // London</strong>
-                <span>ctOS 3.0 &amp; Albion Rule</span>
+              <div class="stat-pill">
+                <strong>2020</strong>
+                <span>London // Play As Anyone</span>
               </div>
             </div>
           </div>
 
           <div class="about-media-stack">
             <figure class="media-figure">
-              <img
-                src="ctOS.jpg"
-                width="1920"
-                height="1170"
-                alt="ctOS centralized city infrastructure network visualization"
-                class="img-ctos"
-              />
-              <figcaption class="media-caption">CTOS // CENTRAL OPERATING SYSTEM ARCHITECTURE</figcaption>
+              <div class="media-figure-frame ratio-ctos">
+                <img
+                  src="ctOS.jpg"
+                  width="1920"
+                  height="1170"
+                  alt="ctOS citywide surveillance and infrastructure control grid"
+                />
+              </div>
+              <figcaption class="media-caption">
+                <strong>ctOS Infrastructure</strong>
+                <span>Central Operating System Grid</span>
+              </figcaption>
             </figure>
+
             <figure class="media-figure">
-              <img
-                src="SanFrancisco.jpg"
-                width="600"
-                height="375"
-                alt="San Francisco Bay Area DedSec operations overview"
-                class="img-sf"
-              />
-              <figcaption class="media-caption">SAN FRANCISCO BAY AREA // CTOS 2.0 SECTOR</figcaption>
+              <div class="media-figure-frame ratio-sf">
+                <img
+                  src="SanFrancisco.jpg"
+                  width="600"
+                  height="375"
+                  alt="San Francisco Bay Area open world in Watch Dogs 2"
+                />
+              </div>
+              <figcaption class="media-caption">
+                <strong>San Francisco Bay Area</strong>
+                <span>DedSec Open-World Sandbox</span>
+              </figcaption>
             </figure>
           </div>
         </div>
@@ -1299,13 +1452,13 @@
           <span class="kicker">Mainline Catalogue</span>
           <h2 class="section-title">The Games</h2>
           <p class="section-lead">
-            Browse the mainline Watch Dogs titles and select any card to inspect its major story
-            expansions and post-launch DLC campaigns.
+            Scroll through the three mainline entries or click any card to inspect its major DLC
+            expansions and story add-ons.
           </p>
         </div>
 
         <div class="carousel-toolbar">
-          <span class="carousel-hint">Select a game card to open DLC details</span>
+          <span class="carousel-hint">Click any game card to view DLC expansions</span>
           <div class="carousel-controls">
             <button
               type="button"
@@ -1327,48 +1480,81 @@
         </div>
 
         <div class="games-track" id="gamesTrack" role="region" aria-label="Watch Dogs Games Carousel">
-          <a href="#dlc-modal" class="game-card" data-game="wd1">
+          <a
+            href="#dlc-watch-dogs-1"
+            class="game-card"
+            data-game-id="wd1"
+            role="button"
+            aria-label="Watch Dogs (2014) — View Bad Blood DLC details"
+          >
             <div class="game-card-media">
-              <img src="watchdogs1.jpg" width="460" height="215" alt="Watch Dogs (2014) — Chicago" />
+              <img
+                src="watchdogs1.jpg"
+                width="460"
+                height="215"
+                alt="Watch Dogs (2014) cover artwork"
+              />
             </div>
             <div class="game-card-body">
-              <span class="game-meta">2014 &mdash; Chicago</span>
+              <span class="game-meta">2014 // Chicago</span>
               <h3 class="game-title">Watch Dogs</h3>
               <p class="game-desc">
-                Vigilante hacker Aiden Pearce breaches Chicago's ctOS network to hunt down the
-                architects of a family tragedy across six interconnected districts.
+                Play as Aiden Pearce hacking Chicago's ctOS grid to track down those responsible
+                for a family tragedy while evading fixers and police sweeps.
               </p>
-              <span class="game-dlc-cta">Inspect DLC: Bad Blood &rarr;</span>
+              <span class="game-dlc-trigger">DLC: Bad Blood &rarr;</span>
             </div>
           </a>
 
-          <a href="#dlc-modal" class="game-card" data-game="wd2">
+          <a
+            href="#dlc-watch-dogs-2"
+            class="game-card"
+            data-game-id="wd2"
+            role="button"
+            aria-label="Watch Dogs 2 (2016) — View Human Conditions and No Compromise DLC details"
+          >
             <div class="game-card-media">
-              <img src="watchdogs2.jpg" width="460" height="215" alt="Watch Dogs 2 (2016) — San Francisco" />
+              <img
+                src="watchdogs2.jpg"
+                width="460"
+                height="215"
+                alt="Watch Dogs 2 (2016) cover artwork"
+              />
             </div>
             <div class="game-card-body">
-              <span class="game-meta">2016 &mdash; San Francisco</span>
+              <span class="game-meta">2016 // San Francisco Bay Area</span>
               <h3 class="game-title">Watch Dogs 2</h3>
               <p class="game-desc">
-                Marcus Holloway teams up with DedSec in the Bay Area to dismantle Blume's ctOS 2.0
-                surveillance engine using drones, RC jumpers, and botnet hacks.
+                Join hacker collective DedSec as Marcus Holloway to expose Blume's ctOS 2.0
+                algorithm using botnets, drones, RC jumpers, and agile traversal.
               </p>
-              <span class="game-dlc-cta">Inspect DLC: Human Conditions &amp; No Compromise &rarr;</span>
+              <span class="game-dlc-trigger">DLC: Human Conditions &amp; No Compromise &rarr;</span>
             </div>
           </a>
 
-          <a href="#dlc-modal" class="game-card" data-game="wdl">
+          <a
+            href="#dlc-watch-dogs-legion"
+            class="game-card"
+            data-game-id="wdl"
+            role="button"
+            aria-label="Watch Dogs: Legion (2020) — View Bloodline DLC details"
+          >
             <div class="game-card-media">
-              <img src="watchdogslegion.jpg" width="460" height="215" alt="Watch Dogs: Legion (2020) — London" />
+              <img
+                src="watchdogslegion.jpg"
+                width="460"
+                height="215"
+                alt="Watch Dogs: Legion (2020) cover artwork"
+              />
             </div>
             <div class="game-card-body">
-              <span class="game-meta">2020 &mdash; London</span>
+              <span class="game-meta">2020 // London</span>
               <h3 class="game-title">Watch Dogs: Legion</h3>
               <p class="game-desc">
-                Build a city-wide resistance in near-future London by recruiting any citizen on the
-                street, each equipped with unique professions, gear, and perks.
+                Rebuild DedSec in a surveillance-state London by recruiting almost any NPC on the
+                street—each with distinct skills, professions, and permadeath risk.
               </p>
-              <span class="game-dlc-cta">Inspect DLC: Legion &ndash; Bloodline &rarr;</span>
+              <span class="game-dlc-trigger">DLC: Bloodline &rarr;</span>
             </div>
           </a>
         </div>
@@ -1383,7 +1569,7 @@
       aria-labelledby="modalTitle"
       aria-hidden="true"
     >
-      <div class="modal-dialog">
+      <div class="modal-dialog" id="modalDialog">
         <div class="modal-header">
           <div>
             <span class="modal-game-kicker" id="modalKicker">Major Expansion Intel</span>
@@ -1402,243 +1588,215 @@
       </div>
     </div>
 
+    <div
+      class="modal-backdrop"
+      id="mechanic-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mechModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog inspect-dialog" id="mechModalDialog">
+        <div class="modal-header">
+          <div>
+            <span class="modal-game-kicker" id="mechModalKicker">CTOS // VISUAL INSPECTION</span>
+            <h3 class="modal-title" id="mechModalTitle">System Inspection</h3>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="mechModalCloseBtn"
+            aria-label="Close inspection window"
+          >
+            Close &times;
+          </button>
+        </div>
+
+        <div class="inspect-frame-wrapper">
+          <img id="mechModalImg" src="" alt="" />
+          <button
+            type="button"
+            class="inspect-step-btn prev"
+            id="mechModalPrevBtn"
+            aria-label="Previous capture"
+          >
+            &larr;
+          </button>
+          <button
+            type="button"
+            class="inspect-step-btn next"
+            id="mechModalNextBtn"
+            aria-label="Next capture"
+          >
+            &rarr;
+          </button>
+        </div>
+
+        <div class="inspect-caption-box">
+          <span class="inspect-caption-meta" id="mechModalInfoMeta">SYSTEM OVERVIEW</span>
+          <p class="inspect-caption-text" id="mechModalInfoText"></p>
+        </div>
+      </div>
+    </div>
+
     <section class="band-light" id="mechanics">
       <div class="container">
         <div class="section-header">
           <span class="kicker">Core Gameplay Systems</span>
           <h2 class="section-title">How the Mechanics Work</h2>
           <p class="section-lead">
-            Every Watch Dogs entry interlocks environmental hacking, real-time reconnaissance, and
-            remote robotics so players can solve encounters without firing a single round.
+            Every Watch Dogs system layers environmental manipulation with player positioning.
+            Browse the interactive visual captures below or click any image to inspect it up close.
           </p>
         </div>
 
         <div class="mechanics-grid">
           <article class="mechanic-card">
-            <div
-              class="mech-gallery"
-              data-folder="bridge"
-              data-title="City-Wide Hacking"
-              tabindex="0"
-              role="region"
-              aria-label="City-Wide Hacking slideshow"
-            >
-              <div class="mech-gallery-stage">
-                <img src="bridge/1.jpg" class="is-current" alt="City-Wide Hacking — Capture 1 of 3" />
-                <img src="bridge/2.jpg" alt="City-Wide Hacking — Capture 2 of 3" />
-                <img src="bridge/3.jpg" alt="City-Wide Hacking — Capture 3 of 3" />
-                <button
-                  type="button"
-                  class="mech-gallery-arrow mech-gallery-prev"
-                  aria-label="Previous screenshot"
-                >
-                  &larr;
-                </button>
-                <button
-                  type="button"
-                  class="mech-gallery-arrow mech-gallery-next"
-                  aria-label="Next screenshot"
-                >
-                  &rarr;
-                </button>
-                <div class="mech-gallery-progress" aria-hidden="true">
-                  <div class="mech-gallery-progress-fill"></div>
-                </div>
-              </div>
-              <div class="mech-gallery-bar">
-                <span class="mech-gallery-label">BRIDGE // CAPTURE 01 / 03</span>
-                <div class="mech-gallery-dots" role="tablist" aria-label="Select screenshot">
-                  <button type="button" class="mech-dot is-active" data-index="0" aria-label="Image 1">01</button>
-                  <button type="button" class="mech-dot" data-index="1" aria-label="Image 2">02</button>
-                  <button type="button" class="mech-dot" data-index="2" aria-label="Image 3">03</button>
-                </div>
-              </div>
-            </div>
-            <div>
+            <div class="mechanic-copy">
               <div class="mechanic-card-header">
                 <h3 class="mechanic-title">City-Wide Hacking</h3>
                 <span class="mechanic-num">SYS // 01</span>
               </div>
               <p>
-                Connected urban utilities serve as real-time tactical triggers during pursuits,
-                ambushes, and stealth infiltrations across every district.
+                Urban infrastructure acts as an interactive toolkit during exploration, stealth
+                infiltration, and high-speed chases. Rather than fighting enemies head-on, you
+                reprogram surroundings to shift leverage in real time.
               </p>
               <ul class="mechanic-bullets">
-                <li><strong>Traffic Grids &amp; Bridges:</strong> Flip intersection signals, raise hydraulic bollards, or lift bascule bridges to sever pursuing convoys.</li>
-                <li><strong>Steam Pipes &amp; Blackouts:</strong> Rupture pressurized mains beneath vehicles or trigger city-block blackouts to vanish in darkness.</li>
-                <li><strong>Camera Hopping:</strong> Daisy-chain closed-circuit feeds to scout interiors and unlock doors remotely from outside perimeters.</li>
+                <li><strong>Traffic &amp; Bridge Control:</strong> Trigger traffic light overrides, raise drawbridges and road blockers, or rupture steam pipes and electrical junctions.</li>
+                <li><strong>Chain Distractions:</strong> Link cameras, alarms, and noise lures to pull guards out of patrol lanes without alerting the whole zone.</li>
+                <li><strong>Network Breaches:</strong> Route signals through relay nodes to unlock doors, access servers, and bypass locked security perimeters.</li>
               </ul>
+            </div>
+
+            <div class="mechanic-gallery" data-folder="bridge" data-title="City-Wide Hacking">
+              <div class="mechanic-stage">
+                <img src="bridge/1.jpg" alt="City-Wide Hacking capture 1" class="is-active" />
+                <img src="bridge/2.jpg" alt="City-Wide Hacking capture 2" />
+                <img src="bridge/3.jpg" alt="City-Wide Hacking capture 3" />
+                <button type="button" class="mechanic-nav-arrow prev" aria-label="Previous City-Wide Hacking image">&larr;</button>
+                <button type="button" class="mechanic-nav-arrow next" aria-label="Next City-Wide Hacking image">&rarr;</button>
+                <div class="mechanic-progress"><div class="mechanic-progress-bar"></div></div>
+              </div>
+              <div class="mechanic-gallery-bar">
+                <span class="mechanic-counter">Capture 01 / 03</span>
+                <div class="mechanic-thumbs" role="group" aria-label="Select City-Wide Hacking capture">
+                  <button type="button" class="mechanic-thumb-btn is-active" data-index="0">01</button>
+                  <button type="button" class="mechanic-thumb-btn" data-index="1">02</button>
+                  <button type="button" class="mechanic-thumb-btn" data-index="2">03</button>
+                </div>
+              </div>
             </div>
           </article>
 
           <article class="mechanic-card">
-            <div
-              class="mech-gallery"
-              data-folder="profile"
-              data-title="The Profiler"
-              tabindex="0"
-              role="region"
-              aria-label="The Profiler slideshow"
-            >
-              <div class="mech-gallery-stage">
-                <img src="profile/1.jpg" class="is-current" alt="The Profiler — Capture 1 of 3" />
-                <img src="profile/2.jpg" alt="The Profiler — Capture 2 of 3" />
-                <img src="profile/3.jpg" alt="The Profiler — Capture 3 of 3" />
-                <button
-                  type="button"
-                  class="mech-gallery-arrow mech-gallery-prev"
-                  aria-label="Previous screenshot"
-                >
-                  &larr;
-                </button>
-                <button
-                  type="button"
-                  class="mech-gallery-arrow mech-gallery-next"
-                  aria-label="Next screenshot"
-                >
-                  &rarr;
-                </button>
-                <div class="mech-gallery-progress" aria-hidden="true">
-                  <div class="mech-gallery-progress-fill"></div>
-                </div>
-              </div>
-              <div class="mech-gallery-bar">
-                <span class="mech-gallery-label">PROFILE // CAPTURE 01 / 03</span>
-                <div class="mech-gallery-dots" role="tablist" aria-label="Select screenshot">
-                  <button type="button" class="mech-dot is-active" data-index="0" aria-label="Image 1">01</button>
-                  <button type="button" class="mech-dot" data-index="1" aria-label="Image 2">02</button>
-                  <button type="button" class="mech-dot" data-index="2" aria-label="Image 3">03</button>
-                </div>
-              </div>
-            </div>
-            <div>
+            <div class="mechanic-copy">
               <div class="mechanic-card-header">
                 <h3 class="mechanic-title">The Profiler</h3>
                 <span class="mechanic-num">SYS // 02</span>
               </div>
               <p>
-                The ctOS Profiler overlays live biometric, financial, and behavioral metadata onto
-                every NPC, turning crowded streets into actionable intelligence.
+                The Profiler scans citizens, guards, vehicles, and connected devices through the
+                city's data stream, turning crowded streets into readable intelligence layers.
               </p>
               <ul class="mechanic-bullets">
-                <li><strong>Biometric &amp; Financial Extraction:</strong> Identify keycard holders, siphon bank accounts, and uncover side-mission leads on the fly.</li>
-                <li><strong>Gang &amp; Police APB Manipulation:</strong> Fabricate criminal warrants or rival gang hits to spark third-party skirmishes inside guarded zones.</li>
-                <li><strong>Deep Profiler Recruitment:</strong> Track daily schedules and personal associates in <em>Legion</em> to convert hostile guards into allies.</li>
+                <li><strong>Citizen &amp; Target Intel:</strong> Read personal profiles, bank accounts, and active threats—and in <em>Legion</em>, check recruit traits and loyalties.</li>
+                <li><strong>Guard Threat Mapping:</strong> Spot enforcers, alarm callers, and communication links before entering line of sight.</li>
+                <li><strong>Opportunity Discovery:</strong> Highlight hackable phones, hidden stash leads, and side activities across dense neighborhoods.</li>
               </ul>
+            </div>
+
+            <div class="mechanic-gallery" data-folder="profile" data-title="The Profiler">
+              <div class="mechanic-stage">
+                <img src="profile/1.jpg" alt="The Profiler capture 1" class="is-active" />
+                <img src="profile/2.jpg" alt="The Profiler capture 2" />
+                <img src="profile/3.jpg" alt="The Profiler capture 3" />
+                <button type="button" class="mechanic-nav-arrow prev" aria-label="Previous Profiler image">&larr;</button>
+                <button type="button" class="mechanic-nav-arrow next" aria-label="Next Profiler image">&rarr;</button>
+                <div class="mechanic-progress"><div class="mechanic-progress-bar"></div></div>
+              </div>
+              <div class="mechanic-gallery-bar">
+                <span class="mechanic-counter">Capture 01 / 03</span>
+                <div class="mechanic-thumbs" role="group" aria-label="Select Profiler capture">
+                  <button type="button" class="mechanic-thumb-btn is-active" data-index="0">01</button>
+                  <button type="button" class="mechanic-thumb-btn" data-index="1">02</button>
+                  <button type="button" class="mechanic-thumb-btn" data-index="2">03</button>
+                </div>
+              </div>
             </div>
           </article>
 
           <article class="mechanic-card">
-            <div
-              class="mech-gallery"
-              data-folder="drone"
-              data-title="Drones & RC Gadgets"
-              tabindex="0"
-              role="region"
-              aria-label="Drones and RC Gadgets slideshow"
-            >
-              <div class="mech-gallery-stage">
-                <img src="drone/1.jpg" class="is-current" alt="Drones & RC Gadgets — Capture 1 of 3" />
-                <img src="drone/2.jpg" alt="Drones & RC Gadgets — Capture 2 of 3" />
-                <img src="drone/3.jpg" alt="Drones & RC Gadgets — Capture 3 of 3" />
-                <button
-                  type="button"
-                  class="mech-gallery-arrow mech-gallery-prev"
-                  aria-label="Previous screenshot"
-                >
-                  &larr;
-                </button>
-                <button
-                  type="button"
-                  class="mech-gallery-arrow mech-gallery-next"
-                  aria-label="Next screenshot"
-                >
-                  &rarr;
-                </button>
-                <div class="mech-gallery-progress" aria-hidden="true">
-                  <div class="mech-gallery-progress-fill"></div>
-                </div>
-              </div>
-              <div class="mech-gallery-bar">
-                <span class="mech-gallery-label">DRONE // CAPTURE 01 / 03</span>
-                <div class="mech-gallery-dots" role="tablist" aria-label="Select screenshot">
-                  <button type="button" class="mech-dot is-active" data-index="0" aria-label="Image 1">01</button>
-                  <button type="button" class="mech-dot" data-index="1" aria-label="Image 2">02</button>
-                  <button type="button" class="mech-dot" data-index="2" aria-label="Image 3">03</button>
-                </div>
-              </div>
-            </div>
-            <div>
+            <div class="mechanic-copy">
               <div class="mechanic-card-header">
                 <h3 class="mechanic-title">Drones &amp; RC Gadgets</h3>
                 <span class="mechanic-num">SYS // 03</span>
               </div>
               <p>
-                Deployable robotics and proximity devices extend your reach into elevated rooftops,
-                narrow ventilation shafts, and heavily guarded server rooms.
+                Unmanned reconnaissance and remote gadgets let you scout fortified buildings from
+                outside danger and complete objectives cleanly from cover.
               </p>
               <ul class="mechanic-bullets">
-                <li><strong>Quadcopter &amp; Cargo Drones:</strong> Scout open-air compounds from above, tag patrols, or ride heavy cargo drones onto high roofs.</li>
-                <li><strong>RC Jumper &amp; Spiderbot:</strong> Slip through floor vents to reach physical terminal ports and perform silent takedowns from blind spots.</li>
-                <li><strong>IEDs &amp; Electro-Shock Traps:</strong> Attach proximity stun or explosive charges to walls, vehicles, and enemy drones for timed ambushes.</li>
+                <li><strong>Aerial Recon:</strong> Fly quadcopters or cargo drones over walls to tag enemies, spot cameras, and locate objective terminals.</li>
+                <li><strong>Ground RC Jumpers:</strong> Squeeze through vents, narrow gaps, and laser grids to hack keypads or plant distractions.</li>
+                <li><strong>Tactical Payload Upgrades:</strong> Unlock stun shocks, distraction pulses, or drone hijacking depending on the game and operative.</li>
               </ul>
+            </div>
+
+            <div class="mechanic-gallery" data-folder="drone" data-title="Drones &amp; RC Gadgets">
+              <div class="mechanic-stage">
+                <img src="drone/1.jpg" alt="Drones and RC Gadgets capture 1" class="is-active" />
+                <img src="drone/2.jpg" alt="Drones and RC Gadgets capture 2" />
+                <img src="drone/3.jpg" alt="Drones and RC Gadgets capture 3" />
+                <button type="button" class="mechanic-nav-arrow prev" aria-label="Previous Drones and RC Gadgets image">&larr;</button>
+                <button type="button" class="mechanic-nav-arrow next" aria-label="Next Drones and RC Gadgets image">&rarr;</button>
+                <div class="mechanic-progress"><div class="mechanic-progress-bar"></div></div>
+              </div>
+              <div class="mechanic-gallery-bar">
+                <span class="mechanic-counter">Capture 01 / 03</span>
+                <div class="mechanic-thumbs" role="group" aria-label="Select Drones and RC Gadgets capture">
+                  <button type="button" class="mechanic-thumb-btn is-active" data-index="0">01</button>
+                  <button type="button" class="mechanic-thumb-btn" data-index="1">02</button>
+                  <button type="button" class="mechanic-thumb-btn" data-index="2">03</button>
+                </div>
+              </div>
             </div>
           </article>
 
           <article class="mechanic-card">
-            <div
-              class="mech-gallery"
-              data-folder="online"
-              data-title="Playstyle & Invasions"
-              tabindex="0"
-              role="region"
-              aria-label="Playstyle and Invasions slideshow"
-            >
-              <div class="mech-gallery-stage">
-                <img src="online/1.jpg" class="is-current" alt="Playstyle & Invasions — Capture 1 of 3" />
-                <img src="online/2.jpg" alt="Playstyle & Invasions — Capture 2 of 3" />
-                <img src="online/3.jpg" alt="Playstyle & Invasions — Capture 3 of 3" />
-                <button
-                  type="button"
-                  class="mech-gallery-arrow mech-gallery-prev"
-                  aria-label="Previous screenshot"
-                >
-                  &larr;
-                </button>
-                <button
-                  type="button"
-                  class="mech-gallery-arrow mech-gallery-next"
-                  aria-label="Next screenshot"
-                >
-                  &rarr;
-                </button>
-                <div class="mech-gallery-progress" aria-hidden="true">
-                  <div class="mech-gallery-progress-fill"></div>
-                </div>
-              </div>
-              <div class="mech-gallery-bar">
-                <span class="mech-gallery-label">ONLINE // CAPTURE 01 / 03</span>
-                <div class="mech-gallery-dots" role="tablist" aria-label="Select screenshot">
-                  <button type="button" class="mech-dot is-active" data-index="0" aria-label="Image 1">01</button>
-                  <button type="button" class="mech-dot" data-index="1" aria-label="Image 2">02</button>
-                  <button type="button" class="mech-dot" data-index="2" aria-label="Image 3">03</button>
-                </div>
-              </div>
-            </div>
-            <div>
+            <div class="mechanic-copy">
               <div class="mechanic-card-header">
                 <h3 class="mechanic-title">Playstyle &amp; Invasions</h3>
                 <span class="mechanic-num">SYS // 04</span>
               </div>
               <p>
-                Missions adapt seamlessly between pure ghost infiltration, remote gadgetry, and
-                aggressive combat, while seamless multiplayer blends rival hackers into your world.
+                Missions adapt to ghost stealth, non-lethal takedowns, or aggressive combat, while
+                asynchronous multiplayer blends rival hackers directly into your open world.
               </p>
               <ul class="mechanic-bullets">
-                <li><strong>Ghost, NetHack &amp; Aggressor:</strong> Use NetHack vision to trace hidden wiring lines for zero-contact runs or escalate with suppressed and heavy weapons.</li>
-                <li><strong>1v1 Hacking Invasions:</strong> Rival players enter your session disguised as NPCs to install a backdoor, sparking tense hide-and-seek scans.</li>
-                <li><strong>Bounty Hunter Modes:</strong> Trigger high-heat police chases that dynamically pull online hunters into live street pursuits.</li>
+                <li><strong>Stealth vs. Loud:</strong> Clear restricted zones silently with cameras and takedowns, or escalate into open firefights and vehicle chases.</li>
+                <li><strong>Hacking Invasions:</strong> Another player enters your session discreetly to download data—requiring careful scanning without blowing cover.</li>
+                <li><strong>Bounty &amp; Co-Op:</strong> Defend against hunter pursuits or team up for shared operations and world exploration.</li>
               </ul>
+            </div>
+
+            <div class="mechanic-gallery" data-folder="online" data-title="Playstyle &amp; Invasions">
+              <div class="mechanic-stage">
+                <img src="online/1.jpg" alt="Playstyle and Invasions capture 1" class="is-active" />
+                <img src="online/2.jpg" alt="Playstyle and Invasions capture 2" />
+                <img src="online/3.jpg" alt="Playstyle and Invasions capture 3" />
+                <button type="button" class="mechanic-nav-arrow prev" aria-label="Previous Playstyle and Invasions image">&larr;</button>
+                <button type="button" class="mechanic-nav-arrow next" aria-label="Next Playstyle and Invasions image">&rarr;</button>
+                <div class="mechanic-progress"><div class="mechanic-progress-bar"></div></div>
+              </div>
+              <div class="mechanic-gallery-bar">
+                <span class="mechanic-counter">Capture 01 / 03</span>
+                <div class="mechanic-thumbs" role="group" aria-label="Select Playstyle and Invasions capture">
+                  <button type="button" class="mechanic-thumb-btn is-active" data-index="0">01</button>
+                  <button type="button" class="mechanic-thumb-btn" data-index="1">02</button>
+                  <button type="button" class="mechanic-thumb-btn" data-index="2">03</button>
+                </div>
+              </div>
             </div>
           </article>
         </div>
@@ -1648,90 +1806,96 @@
     <section class="band-dark-alt" id="guides">
       <div class="container">
         <div class="section-header">
-          <span class="kicker">Field &amp; Tactical Guides</span>
-          <h2 class="section-title">Operational Playbooks</h2>
+          <span class="kicker">Player Field Manual</span>
+          <h2 class="section-title">Tactical &amp; Gameplay Guides</h2>
           <p class="section-lead">
-            Structured field protocols for blackout stealth, remote drone synergy, and operative
-            loadout execution across high-security zones.
+            Entry-by-entry gameplay walkthroughs pairing tactical field principles with video
+            breakdowns across Chicago, San Francisco, and London.
           </p>
         </div>
 
         <div class="guides-grid">
           <article class="guide-card">
-            <div class="guide-video-wrap">
+            <div class="guide-card-top">
+              <div>
+                <span class="guide-kicker">Guide 01 // Watch Dogs (2014)</span>
+                <h3 class="guide-title">Chicago Grid &amp; Pursuit Control</h3>
+              </div>
+              <p class="guide-summary">
+                Master Aiden Pearce's Focus slow-motion window, camera-hopping chains, and timed
+                street-level traps to neutralize fixers and police sweeps without prolonged gunfights.
+              </p>
+              <ul class="guide-steps">
+                <li><strong>Camera-First Recon:</strong> Chain security cameras before stepping inside restricted yards to tag guards and trigger remote lures.</li>
+                <li><strong>Chokepoint Timing:</strong> Trigger traffic lights, steam pipes, and blockers right as pursuers enter intersections.</li>
+                <li><strong>Blackout Escapes:</strong> Save citywide Blackouts to cut visibility and break line of sight during high-heat pursuits.</li>
+              </ul>
+            </div>
+            <div class="video-embed-frame">
               <iframe
                 src="https://www.youtube.com/embed/O-Y_8f1jXvg"
-                title="Watch Dogs — Blackout & Stealth Infiltration"
-                loading="lazy"
+                title="Watch Dogs 1 Gameplay Guide"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allowfullscreen
+                loading="lazy"
               ></iframe>
-            </div>
-            <div>
-              <span class="guide-kicker">01 // Watch Dogs</span>
-              <h3 class="guide-title">Blackout &amp; Stealth Infiltration</h3>
-              <p class="guide-summary">
-                Map entire restricted compounds through closed-circuit feeds and sever grid power
-                before crossing the outer perimeter.
-              </p>
-              <ul class="guide-steps">
-                <li><strong>Establish Camera Sightlines:</strong> Hijack exterior street cameras to tag patrols, snipers, and reinforcement callers from cover.</li>
-                <li><strong>Chain Audio &amp; Utility Lures:</strong> Trigger localized electrical panels to isolate individual guards away from overlapping cones of vision.</li>
-                <li><strong>Deploy Grid Blackouts on Exfil:</strong> Cut district power the moment an objective completes to break line of sight in total darkness.</li>
-              </ul>
             </div>
           </article>
 
           <article class="guide-card">
-            <div class="guide-video-wrap">
+            <div class="guide-card-top">
+              <div>
+                <span class="guide-kicker">Guide 02 // Watch Dogs 2 (2016)</span>
+                <h3 class="guide-title">Zero-Contact Drone &amp; Jumper Infiltration</h3>
+              </div>
+              <p class="guide-summary">
+                Combine NetHack vision, the Quadcopter, and the RC Jumper to clear heavily guarded
+                Bay Area server rooms while Marcus stays safely outside the perimeter.
+              </p>
+              <ul class="guide-steps">
+                <li><strong>Aerial Tagging:</strong> Scan rooftops and courtyards with the Quadcopter to map patrol paths and closed-circuit terminals.</li>
+                <li><strong>Vent &amp; Keypad Access:</strong> Route the RC Jumper through air ducts to unlock physical doors and download keys remotely.</li>
+                <li><strong>Botnet Distractions:</strong> Fabricate rival gang or police calls to clear dense guard clusters without breaking stealth.</li>
+              </ul>
+            </div>
+            <div class="video-embed-frame">
               <iframe
                 src="https://www.youtube.com/embed/q-zVTPt8swg"
-                title="Watch Dogs 2 — Quadcopter & Jumper Synergy"
-                loading="lazy"
+                title="Watch Dogs 2 Gameplay Guide"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allowfullscreen
+                loading="lazy"
               ></iframe>
-            </div>
-            <div>
-              <span class="guide-kicker">02 // Watch Dogs 2</span>
-              <h3 class="guide-title">Quadcopter &amp; Jumper Synergy</h3>
-              <p class="guide-summary">
-                Combine high-altitude aerial recon with ground-level RC infiltration to bypass
-                ctOS 2.0 network puzzles without risking detection.
-              </p>
-              <ul class="guide-steps">
-                <li><strong>Scout Roofs via Quadcopter:</strong> Survey open courtyards from above and trace NetHack wiring back to hidden junction boxes.</li>
-                <li><strong>Breach Vents with the RC Jumper:</strong> Navigate floor ducts and laser grids to access physical terminal ports unreachable from the air.</li>
-                <li><strong>Stage Timed Locks Last:</strong> Pre-align standard circuit nodes before triggering countdown routers to prevent trace resets.</li>
-              </ul>
             </div>
           </article>
 
           <article class="guide-card">
-            <div class="guide-video-wrap">
+            <div class="guide-card-top">
+              <div>
+                <span class="guide-kicker">Guide 03 // Watch Dogs: Legion (2020)</span>
+                <h3 class="guide-title">DedSec Operative Roster &amp; Tech Loadouts</h3>
+              </div>
+              <p class="guide-summary">
+                Build a balanced London resistance roster by pairing specialized recruits—such as
+                Construction Workers, Spies, and Hackers—with upgraded AR Cloaks and Spiderbots.
+              </p>
+              <ul class="guide-steps">
+                <li><strong>Uniformed Access:</strong> Use Albion guards or Clan Kelley enforcers to walk through restricted checkpoints with reduced suspicion.</li>
+                <li><strong>Cargo Drone Elevation:</strong> Summon heavy cargo drones to bypass ground patrols and reach elevated objective roofs.</li>
+                <li><strong>AR Cloak &amp; Spiderbot Synergy:</strong> Combine cloaked takedowns with Spiderbot vent infiltration for clean extractions.</li>
+              </ul>
+            </div>
+            <div class="video-embed-frame">
               <iframe
                 src="https://www.youtube.com/embed/ZyXkX_aFsYA"
-                title="Watch Dogs: Legion — Operative Recruitment & AR Cloak"
-                loading="lazy"
+                title="Watch Dogs Legion Gameplay Guide"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allowfullscreen
+                loading="lazy"
               ></iframe>
-            </div>
-            <div>
-              <span class="guide-kicker">03 // Watch Dogs: Legion</span>
-              <h3 class="guide-title">Operative Recruitment &amp; AR Cloak</h3>
-              <p class="guide-summary">
-                Match DedSec specialist recruits, uniform access perks, and AR Cloak upgrades to
-                each London stronghold profile.
-              </p>
-              <ul class="guide-steps">
-                <li><strong>Deep-Profile Key Targets:</strong> Scan Albion guards and Clan Kelley enforcers to recruit uniformed operatives who bypass checkpoint scanners.</li>
-                <li><strong>Chain Takedowns with AR Cloak:</strong> Activate AR Cloak to slip past tight patrol corridors and erase bodies immediately after silent takedowns.</li>
-                <li><strong>Pair Spiderbot &amp; Disruption Tech:</strong> Combine Spiderbot turret overrides with Weapon Jamming to neutralize armored squads cleanly.</li>
-              </ul>
             </div>
           </article>
         </div>
@@ -1742,39 +1906,38 @@
       <div class="container">
         <div class="section-header">
           <span class="kicker">Development &amp; Publishing</span>
-          <h2 class="section-title">Ubisoft Studios</h2>
+          <h2 class="section-title">Ubisoft</h2>
           <p class="section-lead">
-            Created and published by Ubisoft, the Watch Dogs franchise unites open-world city
-            simulation, systemic AI architecture, and global multi-studio engineering.
+            Developed across international Ubisoft studios with Ubisoft as publisher, the Watch Dogs
+            series blends urban open-world design, system-driven hacking, and narrative espionage.
           </p>
         </div>
 
         <div class="studio-grid">
           <article class="studio-card">
-            <div class="studio-role">Franchise Origin &amp; Lead Studio</div>
+            <div class="studio-role">Lead &amp; Core Development</div>
             <h3 class="studio-name">Ubisoft Montreal</h3>
             <p>
-              Conceived the Watch Dogs IP and led development on both <em>Watch Dogs</em> (2014) and
-              <em>Watch Dogs 2</em> (2016), crafting the ctOS hacking sandbox, Chicago and San
-              Francisco open worlds, and seamless invasion multiplayer.
+              Spearheaded the franchise's core vision, open-world hacking mechanics, narrative
+              campaigns, and post-launch expansions across the series.
             </p>
           </article>
 
           <article class="studio-card">
-            <div class="studio-role">Lead Studio &mdash; Legion</div>
-            <h3 class="studio-name">Ubisoft Toronto</h3>
+            <div class="studio-role">World, Systems &amp; Co-Dev</div>
+            <h3 class="studio-name">Ubisoft Toronto &amp; Paris</h3>
             <p>
-              Spearheaded <em>Watch Dogs: Legion</em> (2020), engineering the systemic "Play as
-              Anyone" census simulation, persistent NPC schedules, and near-future London.
+              Collaborated on mission design, urban simulation, character systems, and
+              large-scale city environments including near-future London.
             </p>
           </article>
 
           <article class="studio-card">
-            <div class="studio-role">Co-Development &amp; Support</div>
-            <h3 class="studio-name">Global Co-Development Network</h3>
+            <div class="studio-role">Publisher &amp; Global Support</div>
+            <h3 class="studio-name">Ubisoft Worldwide</h3>
             <p>
-              Supported by Ubisoft Paris, Bucharest, Kyiv, Reflections, and Red Storm across vehicle
-              physics, online infrastructure, UI/UX systems, and post-launch expansions.
+              Published the franchise and coordinated multi-studio engineering, quality assurance,
+              online infrastructure, and seasonal content updates.
             </p>
           </article>
         </div>
@@ -1783,143 +1946,118 @@
   </main>
 
   <footer class="site-footer">
-    <div class="site-footer-inner">
-      <span>WATCH DOGS // SERIES OVERVIEW</span>
-      <span>&copy; 2026 Watch Dogs Series Overview. Watch Dogs and ctOS are trademarks of Ubisoft Entertainment.</span>
-    </div>
+    &copy; Watch Dogs Series Overview // Ubisoft
   </footer>
 
   <script>
     (function () {
       "use strict";
 
+      const heroVideo = document.getElementById("heroVideo");
+      if (heroVideo) {
+        const playPromise = heroVideo.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      }
+
       const navToggle = document.getElementById("navToggle");
       const primaryNav = document.getElementById("primaryNav");
-      const siteHeader = document.getElementById("top");
       const navLinks = primaryNav ? Array.from(primaryNav.querySelectorAll("a")) : [];
-
-      const sectionTargets = navLinks
+      const trackedSections = navLinks
         .map((link) => {
-          const href = link.getAttribute("href");
-          return href && href.startsWith("#") ? document.querySelector(href) : null;
+          const id = link.getAttribute("href");
+          return id && id.startsWith("#") ? document.querySelector(id) : null;
         })
         .filter(Boolean);
 
-      function setActiveNav(id) {
+      function setActiveNavByHref(targetHref) {
         navLinks.forEach((link) => {
-          const isMatch = link.getAttribute("href") === "#" + id;
-          link.classList.toggle("is-active", isMatch);
-          if (isMatch) {
-            link.setAttribute("aria-current", "page");
-          } else {
-            link.removeAttribute("aria-current");
-          }
+          link.classList.toggle("is-active", link.getAttribute("href") === targetHref);
         });
       }
 
-      let manualLockId = null;
-      let manualLockTimer = null;
+      function updateActiveNavOnScroll() {
+        if (!trackedSections.length) return;
 
-      function updateActiveNavFromScroll() {
-        if (!sectionTargets.length) return;
+        const headerEl = document.querySelector(".site-header");
+        const headerOffset = headerEl ? headerEl.getBoundingClientRect().height : 82;
+        const probeY = headerOffset + Math.min(120, window.innerHeight * 0.22);
+        const nearBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
 
-        if (manualLockId) {
-          setActiveNav(manualLockId);
+        if (nearBottom) {
+          const lastSection = trackedSections[trackedSections.length - 1];
+          setActiveNavByHref("#" + lastSection.id);
           return;
         }
 
-        const headerHeight = siteHeader ? siteHeader.getBoundingClientRect().height : 80;
-        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-        const docHeight = Math.max(
-          document.body.scrollHeight,
-          document.documentElement.scrollHeight
-        );
-        const scrollTop = window.scrollY || window.pageYOffset || 0;
+        let activeHref = "";
 
-        if (scrollTop + viewportHeight >= docHeight - 6) {
-          setActiveNav(sectionTargets[sectionTargets.length - 1].id);
-          return;
-        }
-
-        const probeOffset = headerHeight + Math.min(110, Math.round(viewportHeight * 0.16));
-        let activeId = "";
-
-        for (let i = 0; i < sectionTargets.length; i += 1) {
-          const rect = sectionTargets[i].getBoundingClientRect();
-          if (rect.top <= probeOffset) {
-            activeId = sectionTargets[i].id;
+        for (let i = 0; i < trackedSections.length; i += 1) {
+          const rect = trackedSections[i].getBoundingClientRect();
+          if (rect.top <= probeY && rect.bottom > probeY) {
+            activeHref = "#" + trackedSections[i].id;
+            break;
           }
         }
 
-        if (!activeId) {
-          const firstRect = sectionTargets[0].getBoundingClientRect();
-          if (firstRect.top < viewportHeight * 0.72) {
-            activeId = sectionTargets[0].id;
+        if (!activeHref) {
+          for (let i = trackedSections.length - 1; i >= 0; i -= 1) {
+            const rect = trackedSections[i].getBoundingClientRect();
+            if (rect.top <= probeY) {
+              activeHref = "#" + trackedSections[i].id;
+              break;
+            }
           }
         }
 
-        setActiveNav(activeId);
+        setActiveNavByHref(activeHref);
       }
+
+      let scrollTicking = false;
+      function onViewportScrollOrResize() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+          updateActiveNavOnScroll();
+          scrollTicking = false;
+        });
+      }
+
+      window.addEventListener("scroll", onViewportScrollOrResize, { passive: true });
+      window.addEventListener("resize", onViewportScrollOrResize, { passive: true });
+      window.addEventListener("load", updateActiveNavOnScroll);
+      updateActiveNavOnScroll();
 
       if (navToggle && primaryNav) {
         navToggle.addEventListener("click", () => {
           const isOpen = primaryNav.classList.toggle("is-open");
           navToggle.setAttribute("aria-expanded", String(isOpen));
-          if (isOpen) {
-            updateActiveNavFromScroll();
-          }
         });
-      }
 
-      navLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-          const href = link.getAttribute("href");
-          const targetId = href && href.startsWith("#") ? href.slice(1) : "";
-
-          if (targetId) {
-            manualLockId = targetId;
-            setActiveNav(targetId);
-            if (manualLockTimer !== null) {
-              window.clearTimeout(manualLockTimer);
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            const targetHref = link.getAttribute("href");
+            if (targetHref) {
+              setActiveNavByHref(targetHref);
             }
-            manualLockTimer = window.setTimeout(() => {
-              manualLockId = null;
-              updateActiveNavFromScroll();
-            }, 950);
-          }
-
-          if (primaryNav && navToggle) {
             primaryNav.classList.remove("is-open");
             navToggle.setAttribute("aria-expanded", "false");
-          }
-        });
-      });
-
-      let scrollTicking = false;
-      function requestNavSync() {
-        if (scrollTicking) return;
-        scrollTicking = true;
-        window.requestAnimationFrame(() => {
-          scrollTicking = false;
-          updateActiveNavFromScroll();
+          });
         });
       }
-
-      window.addEventListener("scroll", requestNavSync, { passive: true });
-      window.addEventListener("resize", requestNavSync, { passive: true });
-      window.addEventListener("orientationchange", requestNavSync, { passive: true });
-      window.addEventListener("load", updateActiveNavFromScroll);
-      updateActiveNavFromScroll();
 
       const gamesTrack = document.getElementById("gamesTrack");
       const carouselPrev = document.getElementById("carouselPrev");
       const carouselNext = document.getElementById("carouselNext");
 
       function getScrollStep() {
-        if (!gamesTrack) return 488;
+        if (!gamesTrack) return 484;
         const firstCard = gamesTrack.querySelector(".game-card");
-        if (!firstCard) return 488;
-        return Math.round(firstCard.getBoundingClientRect().width + 28);
+        if (!firstCard) return 484;
+        const cardWidth = firstCard.getBoundingClientRect().width;
+        return Math.round(cardWidth + 24);
       }
 
       if (carouselPrev && gamesTrack) {
@@ -1934,54 +2072,54 @@
         });
       }
 
-      const DLC_DATA = {
+      const DLC_CATALOG = {
         wd1: {
-          kicker: "Watch Dogs (2014) // Major Expansion",
+          kicker: "Watch Dogs (2014) // Expansion",
           title: "Watch Dogs — Major DLC",
           items: [
             {
               name: "Bad Blood",
-              tag: "10-Mission Campaign // T-Bone",
-              description:
-                "Play as Raymond 'T-Bone' Kenney in a 10-mission story campaign set after the main events in Chicago, featuring Street Sweep contracts and Eugene, a remote-controlled armed RC car.",
+              tag: "Story Campaign // T-Bone",
               image: "BadBloodDLC.jpg",
-              aspect: "square"
+              isWide: false,
+              description:
+                "Set after the main campaign, Bad Blood follows Raymond 'T-Bone' Kenney as he helps a former Blume colleague escape mercenary capture across Chicago. Introduces Eugene—a remote-controlled armed buggy—alongside street sweeps and co-op contracts."
             }
           ]
         },
         wd2: {
-          kicker: "Watch Dogs 2 (2016) // Major Expansions",
+          kicker: "Watch Dogs 2 (2016) // Expansions",
           title: "Watch Dogs 2 — Major DLC",
           items: [
             {
               name: "Human Conditions",
-              tag: "Three Multi-Mission DedSec Operations",
-              description:
-                "Three multi-mission DedSec operations investigating corrupt biotech research, automated transit exploits, and homeless exploitation across the San Francisco Bay Area.",
+              tag: "Story DLC // Multi-Part Campaign",
               image: "HumanConditionsDLC.jpg",
-              aspect: "square"
+              isWide: false,
+              description:
+                "Expands the San Francisco storyline across three new narrative arcs covering autonomous tech, biotech scandals, and corrupt data networks, featuring new DedSec operations and high-stakes infiltration missions."
             },
             {
               name: "No Compromise",
-              tag: "Story Operation & Showd0wn Mode",
-              description:
-                "Follows DedSec into a high-stakes conflict with the Moscow Bratva syndicate in San Francisco alongside the competitive Showd0wn multiplayer mode.",
+              tag: "Story DLC // Russian Syndicate",
               image: "NoCompromiseDLC.jpg",
-              aspect: "square"
+              isWide: false,
+              description:
+                "Puts DedSec on a collision course with the Bratva and an underground black-market ring in the Bay Area, introducing new missions, outfits, and non-lethal stun weapons."
             }
           ]
         },
         wdl: {
-          kicker: "Watch Dogs: Legion (2020) // Major Expansion",
+          kicker: "Watch Dogs: Legion (2020) // Expansion",
           title: "Watch Dogs: Legion — Major DLC",
           items: [
             {
               name: "Legion – Bloodline",
-              tag: "Prequel Story Expansion // Aiden & Wrench",
-              description:
-                "Reunites Aiden Pearce and Wrench in post-Brexit London ahead of the main resistance storyline, confronting corporate robotics conspiracies and personal history.",
+              tag: "Story Expansion // Aiden & Wrench",
               image: "BloodLineDLC.jpg",
-              aspect: "wide"
+              isWide: true,
+              description:
+                "Stars Aiden Pearce and Watch Dogs 2's Wrench teaming up in London to recover a stolen robotics prototype while navigating family tensions, rival factions, and full playable integration in the main campaign."
             }
           ]
         }
@@ -1994,62 +2132,54 @@
       const modalCloseBtn = document.getElementById("modalCloseBtn");
       const gameCards = Array.from(document.querySelectorAll(".game-card"));
 
-      let lastFocusedTrigger = null;
+      let lastFocusedElement = null;
 
-      function openDlcModal(gameKey) {
-        const entry = DLC_DATA[gameKey];
-        if (!entry || !dlcModal || !modalDlcList) return;
+      function openDlcModal(gameId) {
+        const record = DLC_CATALOG[gameId];
+        if (!record || !dlcModal || !modalDlcList) return;
 
-        lastFocusedTrigger = document.activeElement;
-        modalKicker.textContent = entry.kicker;
-        modalTitle.textContent = entry.title;
+        lastFocusedElement = document.activeElement;
+        modalKicker.textContent = record.kicker;
+        modalTitle.textContent = record.title;
         modalDlcList.innerHTML = "";
 
-        entry.items.forEach((dlc) => {
-          const isSquare = dlc.aspect === "square";
-          const itemEl = document.createElement("div");
-          itemEl.className = isSquare ? "dlc-item dlc-item--square" : "dlc-item";
+        record.items.forEach((dlc) => {
+          const card = document.createElement("div");
+          card.className = dlc.isWide ? "dlc-item is-wide" : "dlc-item";
 
           const artWrap = document.createElement("div");
-          artWrap.className = isSquare ? "dlc-art dlc-art--square" : "dlc-art dlc-art--wide";
+          artWrap.className = "dlc-artwork";
 
-          const imgEl = document.createElement("img");
-          imgEl.src = dlc.image;
-          imgEl.alt = dlc.name + " expansion cover art";
-          artWrap.appendChild(imgEl);
+          const artImg = document.createElement("img");
+          artImg.src = dlc.image;
+          artImg.alt = dlc.name + " expansion artwork";
+          artWrap.appendChild(artImg);
+
+          const infoWrap = document.createElement("div");
+          infoWrap.className = "dlc-info";
 
           const topRow = document.createElement("div");
           topRow.className = "dlc-item-top";
 
-          const nameEl = document.createElement("h4");
-          nameEl.className = "dlc-name";
-          nameEl.textContent = dlc.name;
+          const heading = document.createElement("h4");
+          heading.className = "dlc-name";
+          heading.textContent = dlc.name;
 
-          const tagEl = document.createElement("span");
-          tagEl.className = "dlc-tag";
-          tagEl.textContent = dlc.tag;
+          const badge = document.createElement("span");
+          badge.className = "dlc-tag";
+          badge.textContent = dlc.tag;
 
-          const descEl = document.createElement("p");
-          descEl.textContent = dlc.description;
+          const desc = document.createElement("p");
+          desc.textContent = dlc.description;
 
-          topRow.appendChild(nameEl);
-          topRow.appendChild(tagEl);
+          topRow.appendChild(heading);
+          topRow.appendChild(badge);
+          infoWrap.appendChild(topRow);
+          infoWrap.appendChild(desc);
 
-          if (isSquare) {
-            const contentCol = document.createElement("div");
-            contentCol.className = "dlc-item-content";
-            contentCol.appendChild(topRow);
-            contentCol.appendChild(descEl);
-
-            itemEl.appendChild(artWrap);
-            itemEl.appendChild(contentCol);
-          } else {
-            itemEl.appendChild(topRow);
-            itemEl.appendChild(descEl);
-            itemEl.appendChild(artWrap);
-          }
-
-          modalDlcList.appendChild(itemEl);
+          card.appendChild(artWrap);
+          card.appendChild(infoWrap);
+          modalDlcList.appendChild(card);
         });
 
         dlcModal.classList.add("is-open");
@@ -2067,16 +2197,16 @@
         dlcModal.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
 
-        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
-          lastFocusedTrigger.focus();
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
         }
       }
 
       gameCards.forEach((card) => {
         card.addEventListener("click", (event) => {
           event.preventDefault();
-          const gameKey = card.getAttribute("data-game");
-          openDlcModal(gameKey);
+          const gameId = card.getAttribute("data-game-id");
+          openDlcModal(gameId);
         });
       });
 
@@ -2092,40 +2222,185 @@
         });
       }
 
+      const MECHANIC_SUMMARIES = {
+        bridge:
+          "Connected urban infrastructure acts as a live tactical layer across every district—allowing players to flip traffic signals, raise hydraulic blockers and bascule bridges, rupture steam pipes, trigger grid blackouts, and daisy-chain security cameras to disrupt pursuits or infiltrate fortified compounds without firing a shot.",
+        profile:
+          "The ctOS Profiler overlays real-time biometric, financial, and behavioral metadata onto every citizen and guard—letting players extract encryption keys, siphon bank funds, fabricate rival gang or police APB warrants, and map target schedules to turn crowded streets into actionable intelligence.",
+        drone:
+          "Deployable aerial quadcopters, heavy cargo drones, ground RC Jumpers, Spiderbots, and proximity electro-shock devices extend reconnaissance and physical access into elevated rooftops, narrow ventilation shafts, and laser-grid server rooms from safe cover.",
+        online:
+          "Missions adapt fluidly between zero-contact NetHack ghost stealth, remote gadgetry, and direct combat, while seamless multiplayer blends 1v1 Hacking Invasions and high-heat Bounty Hunter pursuits directly into your live open-world session."
+      };
+
+      const mechModal = document.getElementById("mechanic-modal");
+      const mechModalKicker = document.getElementById("mechModalKicker");
+      const mechModalTitle = document.getElementById("mechModalTitle");
+      const mechModalImg = document.getElementById("mechModalImg");
+      const mechModalInfoMeta = document.getElementById("mechModalInfoMeta");
+      const mechModalInfoText = document.getElementById("mechModalInfoText");
+      const mechModalCloseBtn = document.getElementById("mechModalCloseBtn");
+      const mechModalPrevBtn = document.getElementById("mechModalPrevBtn");
+      const mechModalNextBtn = document.getElementById("mechModalNextBtn");
+
+      const slideshowControllers = [];
+      let activeInspectState = null;
+
+      function isMechModalOpen() {
+        return Boolean(mechModal && mechModal.classList.contains("is-open"));
+      }
+
+      function syncAllSlideshowsPauseState() {
+        slideshowControllers.forEach((ctrl) => ctrl.syncExternalPause());
+      }
+
+      function renderMechModal() {
+        if (!activeInspectState || !mechModalImg) return;
+        const { folder, title, index, total } = activeInspectState;
+        const slideNum = index + 1;
+        const generalSummary = MECHANIC_SUMMARIES[folder] || "";
+
+        mechModalImg.src = folder + "/" + slideNum + ".jpg";
+        mechModalImg.alt = title + " — Capture " + slideNum + " of " + total;
+
+        if (mechModalKicker) {
+          mechModalKicker.textContent =
+            "CTOS // VISUAL INSPECTION // 0" + slideNum + " OF 0" + total;
+        }
+        if (mechModalTitle) {
+          mechModalTitle.textContent = title;
+        }
+        if (mechModalInfoMeta) {
+          mechModalInfoMeta.textContent =
+            title.toUpperCase() + " // SYSTEM OVERVIEW (0" + slideNum + " / 0" + total + ")";
+        }
+        if (mechModalInfoText) {
+          mechModalInfoText.textContent = generalSummary;
+        }
+      }
+
+      function openMechModal(folder, title, index, total) {
+        if (!mechModal) return;
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+        activeInspectState = {
+          folder,
+          title,
+          index: ((index % total) + total) % total,
+          total
+        };
+        renderMechModal();
+        mechModal.classList.add("is-open");
+        mechModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        syncAllSlideshowsPauseState();
+
+        if (mechModalCloseBtn) {
+          mechModalCloseBtn.focus();
+        }
+      }
+
+      function closeMechModal() {
+        if (!mechModal) return;
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+        mechModal.classList.remove("is-open");
+        mechModal.setAttribute("aria-hidden", "true");
+        activeInspectState = null;
+        document.body.style.overflow = "";
+        slideshowControllers.forEach((ctrl) => ctrl.resetAndResumeAfterModal());
+      }
+
+      function stepMechModal(delta) {
+        if (!activeInspectState) return;
+        const { total, onSyncCard } = activeInspectState;
+        activeInspectState.index = (activeInspectState.index + delta + total) % total;
+        renderMechModal();
+        if (typeof onSyncCard === "function") {
+          onSyncCard(activeInspectState.index);
+        }
+      }
+
+      if (mechModalCloseBtn) {
+        mechModalCloseBtn.addEventListener("click", closeMechModal);
+      }
+
+      if (mechModalPrevBtn) {
+        mechModalPrevBtn.addEventListener("click", () => stepMechModal(-1));
+      }
+
+      if (mechModalNextBtn) {
+        mechModalNextBtn.addEventListener("click", () => stepMechModal(1));
+      }
+
+      if (mechModal) {
+        mechModal.addEventListener("click", (event) => {
+          if (event.target === mechModal) {
+            closeMechModal();
+          }
+        });
+      }
+
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && dlcModal && dlcModal.classList.contains("is-open")) {
-          closeDlcModal();
+        if (event.key === "Escape") {
+          if (dlcModal && dlcModal.classList.contains("is-open")) {
+            closeDlcModal();
+          }
+          if (isMechModalOpen()) {
+            closeMechModal();
+          }
+        } else if (isMechModalOpen()) {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            stepMechModal(-1);
+          } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            stepMechModal(1);
+          }
         }
       });
 
       const SLIDE_INTERVAL_MS = 4000;
-      const mechGalleries = Array.from(document.querySelectorAll(".mech-gallery"));
+      const mechanicGalleries = Array.from(document.querySelectorAll(".mechanic-gallery"));
 
-      mechGalleries.forEach((gallery, galleryIdx) => {
+      mechanicGalleries.forEach((gallery) => {
         const card = gallery.closest(".mechanic-card") || gallery;
-        const folder = gallery.getAttribute("data-folder") || "bridge";
-        const slides = Array.from(gallery.querySelectorAll(".mech-gallery-stage img"));
-        const labelEl = gallery.querySelector(".mech-gallery-label");
-        const prevBtn = gallery.querySelector(".mech-gallery-prev");
-        const nextBtn = gallery.querySelector(".mech-gallery-next");
-        const dots = Array.from(gallery.querySelectorAll(".mech-dot"));
-        const progressFill = gallery.querySelector(".mech-gallery-progress-fill");
-        const total = slides.length || 3;
+        const folder = gallery.getAttribute("data-folder") || "";
+        const title = gallery.getAttribute("data-title") || "System";
+        const stage = gallery.querySelector(".mechanic-stage");
+        const slides = Array.from(gallery.querySelectorAll(".mechanic-stage img"));
+        const prevBtn = gallery.querySelector(".mechanic-nav-arrow.prev");
+        const nextBtn = gallery.querySelector(".mechanic-nav-arrow.next");
+        const thumbBtns = Array.from(gallery.querySelectorAll(".mechanic-thumb-btn"));
+        const counter = gallery.querySelector(".mechanic-counter");
+        const progressBar = gallery.querySelector(".mechanic-progress-bar");
+
+        if (!slides.length) return;
 
         let currentIndex = 0;
+        let timerId = null;
+        let slideStartTime = 0;
+        let remainingMs = SLIDE_INTERVAL_MS;
         let isHovered = false;
         let isFocused = false;
-        let isInView = true;
-        let timerId = null;
-        let remainingMs = SLIDE_INTERVAL_MS;
-        let cycleStartedAt = 0;
+        let isVisible = true;
+        const total = slides.length;
 
-        function restartProgressAnimation(durationMs) {
-          if (!progressFill) return;
-          gallery.classList.remove("is-playing", "is-paused");
-          void progressFill.offsetWidth;
-          progressFill.style.animationDuration = durationMs + "ms";
-          gallery.classList.add("is-playing");
+        function isBlocked() {
+          return isHovered || isFocused || !isVisible || document.hidden || isMechModalOpen();
+        }
+
+        function setProgressVisual(durationMs, startFraction) {
+          if (!progressBar) return;
+          progressBar.style.transition = "none";
+          progressBar.style.transform = "scaleX(" + startFraction + ")";
+          void progressBar.offsetWidth;
+          if (durationMs > 0) {
+            progressBar.style.transition = "transform " + durationMs + "ms linear";
+            progressBar.style.transform = "scaleX(1)";
+          }
         }
 
         function clearSlideTimer() {
@@ -2137,14 +2412,12 @@
 
         function startSlideTimer(durationMs) {
           clearSlideTimer();
-          remainingMs = durationMs;
-          cycleStartedAt = performance.now();
-          restartProgressAnimation(durationMs);
+          if (isBlocked()) return;
 
-          if (isHovered || isFocused || !isInView || document.hidden) {
-            gallery.classList.add("is-paused");
-            return;
-          }
+          remainingMs = durationMs;
+          slideStartTime = performance.now();
+          const startFraction = Math.max(0, Math.min(1, 1 - durationMs / SLIDE_INTERVAL_MS));
+          setProgressVisual(durationMs, startFraction);
 
           timerId = window.setTimeout(() => {
             renderSlide(currentIndex + 1, true);
@@ -2153,62 +2426,120 @@
 
         function pauseSlideshow() {
           if (timerId !== null) {
-            const elapsed = performance.now() - cycleStartedAt;
+            const elapsed = performance.now() - slideStartTime;
             remainingMs = Math.max(250, remainingMs - elapsed);
             clearSlideTimer();
+            const currentFraction = Math.max(0, Math.min(1, 1 - remainingMs / SLIDE_INTERVAL_MS));
+            setProgressVisual(0, currentFraction);
           }
-          gallery.classList.add("is-paused");
         }
 
         function resumeSlideshow() {
-          if (isHovered || isFocused || !isInView || document.hidden) return;
-          if (timerId !== null) return;
-          gallery.classList.remove("is-paused");
-          cycleStartedAt = performance.now();
-          timerId = window.setTimeout(() => {
-            renderSlide(currentIndex + 1, true);
-          }, remainingMs);
+          if (isBlocked() || timerId !== null) return;
+          startSlideTimer(remainingMs);
         }
 
         function renderSlide(nextIndex, resetTimer) {
           currentIndex = ((nextIndex % total) + total) % total;
-          const slideNumber = currentIndex + 1;
 
-          slides.forEach((imgEl, idx) => {
-            imgEl.classList.toggle("is-current", idx === currentIndex);
+          slides.forEach((img, idx) => {
+            img.classList.toggle("is-active", idx === currentIndex);
           });
 
-          if (labelEl) {
-            labelEl.textContent =
-              folder.toUpperCase() + " // CAPTURE 0" + slideNumber + " / 0" + total;
+          thumbBtns.forEach((btn, idx) => {
+            btn.classList.toggle("is-active", idx === currentIndex);
+          });
+
+          if (counter) {
+            counter.textContent = "Capture 0" + (currentIndex + 1) + " / 0" + total;
           }
-
-          dots.forEach((dot, idx) => {
-            dot.classList.toggle("is-active", idx === currentIndex);
-          });
 
           if (resetTimer) {
-            startSlideTimer(SLIDE_INTERVAL_MS);
+            remainingMs = SLIDE_INTERVAL_MS;
+            if (!isBlocked()) {
+              startSlideTimer(SLIDE_INTERVAL_MS);
+            } else {
+              setProgressVisual(0, 0);
+            }
           }
+        }
+
+        function triggerInspect() {
+          isHovered = false;
+          isFocused = false;
+          openMechModal(folder, title, currentIndex, total);
+          if (activeInspectState) {
+            activeInspectState.onSyncCard = (syncedIndex) => {
+              renderSlide(syncedIndex, true);
+            };
+          }
+        }
+
+        slideshowControllers.push({
+          syncExternalPause: () => {
+            if (isMechModalOpen()) {
+              pauseSlideshow();
+            } else {
+              resumeSlideshow();
+            }
+          },
+          resetAndResumeAfterModal: () => {
+            isHovered = false;
+            isFocused = false;
+            if (
+              gallery.contains(document.activeElement) &&
+              typeof document.activeElement.blur === "function"
+            ) {
+              document.activeElement.blur();
+            }
+            if (!isBlocked()) {
+              startSlideTimer(SLIDE_INTERVAL_MS);
+            }
+          }
+        });
+
+        if (stage) {
+          stage.setAttribute("role", "button");
+          stage.setAttribute("tabindex", "0");
+          stage.setAttribute("aria-label", "Inspect " + title + " captures");
+
+          stage.addEventListener("click", (event) => {
+            if (event.target.closest(".mechanic-nav-arrow")) return;
+            triggerInspect();
+          });
+
+          stage.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              triggerInspect();
+            }
+          });
         }
 
         if (prevBtn) {
-          prevBtn.addEventListener("click", () => renderSlide(currentIndex - 1, true));
+          prevBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            renderSlide(currentIndex - 1, true);
+          });
         }
 
         if (nextBtn) {
-          nextBtn.addEventListener("click", () => renderSlide(currentIndex + 1, true));
+          nextBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            renderSlide(currentIndex + 1, true);
+          });
         }
 
-        dots.forEach((dot) => {
-          dot.addEventListener("click", () => {
-            const idx = Number(dot.getAttribute("data-index"));
-            if (!Number.isNaN(idx)) {
-              renderSlide(idx, true);
+        thumbBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetIdx = Number(btn.getAttribute("data-index"));
+            if (!Number.isNaN(targetIdx)) {
+              renderSlide(targetIdx, true);
             }
           });
         });
 
+        gallery.setAttribute("tabindex", "0");
         gallery.addEventListener("keydown", (event) => {
           if (event.key === "ArrowLeft") {
             event.preventDefault();
@@ -2229,9 +2560,14 @@
           resumeSlideshow();
         });
 
-        card.addEventListener("focusin", () => {
-          isFocused = true;
-          pauseSlideshow();
+        card.addEventListener("focusin", (event) => {
+          const target = event.target;
+          const isKeyboardFocus =
+            target && typeof target.matches === "function" && target.matches(":focus-visible");
+          if (isKeyboardFocus) {
+            isFocused = true;
+            pauseSlideshow();
+          }
         });
 
         card.addEventListener("focusout", (event) => {
@@ -2241,20 +2577,12 @@
           }
         });
 
-        document.addEventListener("visibilitychange", () => {
-          if (document.hidden) {
-            pauseSlideshow();
-          } else {
-            resumeSlideshow();
-          }
-        });
-
         if ("IntersectionObserver" in window) {
           const visibilityObserver = new IntersectionObserver(
             (entries) => {
               entries.forEach((entry) => {
-                isInView = entry.isIntersecting;
-                if (isInView) {
+                isVisible = entry.isIntersecting;
+                if (isVisible) {
                   resumeSlideshow();
                 } else {
                   pauseSlideshow();
@@ -2263,12 +2591,18 @@
             },
             { threshold: 0.2 }
           );
-          visibilityObserver.observe(card);
+          visibilityObserver.observe(gallery);
         }
 
-        window.setTimeout(() => {
-          startSlideTimer(SLIDE_INTERVAL_MS);
-        }, galleryIdx * 350);
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            pauseSlideshow();
+          } else {
+            resumeSlideshow();
+          }
+        });
+
+        renderSlide(0, true);
       });
     })();
   </script>
